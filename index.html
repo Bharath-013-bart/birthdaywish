@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little World for Kittsuumi 🌌❤️</title>
+  <!-- Inline SVG data-URI favicon to prevent 404 console errors and keep zero external assets -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="curtain-active">
+  <!-- Full-viewport canvas for golden bursts, elegant confetti, and floating stars/hearts -->
+  <canvas id="effects-canvas" class="effects-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Song & Glassmorphism Music Toggle -->
+  <audio id="bg-music" src="background-song.mp3" preload="auto" loop></audio>
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle"
+    aria-pressed="false"
+    aria-label="Play background song"
+  >
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label" id="music-label">Music: Off</span>
+  </button>
+
+  <!-- =========================================================
+       ENTRY GRAND DRAPE CURTAIN (WAVY NAVY BLUE + MUSIC PROMPT)
+       ========================================================= -->
+  <div
+    class="entry-curtain"
+    id="entry-curtain"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="curtain-title"
+  >
+    <!-- Left & Right Drape Halves That Part Outward -->
+    <div class="drape-panel drape-panel--left" aria-hidden="true">
+      <div class="drape-waves">
+        <span class="wave wave-1"></span>
+        <span class="wave wave-2"></span>
+        <span class="wave wave-3"></span>
+      </div>
+      <div class="drape-folds"></div>
+    </div>
+
+    <div class="drape-panel drape-panel--right" aria-hidden="true">
+      <div class="drape-waves">
+        <span class="wave wave-1"></span>
+        <span class="wave wave-2"></span>
+        <span class="wave wave-3"></span>
+      </div>
+      <div class="drape-folds"></div>
+    </div>
+
+    <!-- Center Glassmorphism Prompt & "Good for you" Confirmation -->
+    <div class="curtain-center">
+      <div class="curtain-card" id="curtain-prompt">
+        <span class="curtain-stars" aria-hidden="true">✦ ✧ ✦</span>
+        <h2 class="curtain-title" id="curtain-title">A Little Surprise Awaits</h2>
+        <p class="curtain-text">Would you like to play the music before entering?</p>
+        <button type="button" id="enter-play-btn" class="curtain-play-btn">
+          <span aria-hidden="true">🎵</span>
+          <span>Play Music</span>
+        </button>
+        <button type="button" id="enter-quiet-btn" class="curtain-quiet-btn">
+          or enter quietly
+        </button>
+      </div>
+
+      <div class="curtain-good-card" id="curtain-good" hidden aria-live="polite">
+        <span class="good-sparkle" aria-hidden="true">✨</span>
+        <p class="good-text">Good for you!</p>
+        <span class="good-sub">Opening your little world...</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="world" id="world">
+    <!-- =========================================================
+         OPENING SCENE: MAGICAL ANIME NIGHT LANDSCAPE & COTTAGE
+         ========================================================= -->
+    <section class="scene" id="scene" aria-label="Magical night landscape with a glowing cottage">
+      <!-- Night Sky Layer -->
+      <div class="sky" aria-hidden="true">
+        <div class="starfield" id="starfield"></div>
+        <div class="shooting-stars" id="shooting-stars"></div>
+
+        <!-- Glowing Crescent Moon -->
+        <div class="moon-wrapper">
+          <div class="moon-halo"></div>
+          <div class="moon"></div>
+        </div>
+
+        <!-- Soft White Drifting Night Clouds -->
+        <div class="clouds">
+          <div class="cloud cloud-1"><span class="cloud-puff"></span></div>
+          <div class="cloud cloud-2"><span class="cloud-puff"></span></div>
+          <div class="cloud cloud-3"><span class="cloud-puff"></span></div>
+          <div class="cloud cloud-4"><span class="cloud-puff"></span></div>
+          <div class="cloud cloud-5"><span class="cloud-puff"></span></div>
+          <div class="cloud cloud-6"><span class="cloud-puff"></span></div>
+        </div>
+      </div>
+
+      <!-- Initial Screen Heading Text -->
+      <header class="hero-text">
+        <h1 class="site-title">A Little World for Kittsuumi</h1>
+        <p class="site-subtitle">A little magic is waiting inside...</p>
+      </header>
+
+      <!-- Rolling Hills, Stone Pathway, Grass & Flowers -->
+      <div class="landscape" aria-hidden="true">
+        <div class="landscape-glow" id="landscape-glow"></div>
+
+        <div class="hill hill-back"></div>
+
+        <!-- Distant Pine Silhouette Trees on Back Hills -->
+        <div class="distant-trees">
+          <div class="pine pine-1"></div>
+          <div class="pine pine-2"></div>
+          <div class="pine pine-3"></div>
+          <div class="pine pine-4"></div>
+          <div class="pine pine-5"></div>
+          <div class="pine pine-6"></div>
+        </div>
+
+        <div class="hill hill-mid"></div>
+        <div class="hill hill-front"></div>
+
+        <!-- Lush Storybook Leafy Trees Framing the Cottage -->
+        <div class="trees-layer">
+          <div class="tree tree-left-outer">
+            <div class="tree-trunk"></div>
+            <div class="tree-canopy">
+              <span class="canopy-lobe lobe-1"></span>
+              <span class="canopy-lobe lobe-2"></span>
+              <span class="canopy-lobe lobe-3"></span>
+            </div>
+          </div>
+
+          <div class="tree tree-left-inner">
+            <div class="tree-trunk"></div>
+            <div class="tree-canopy">
+              <span class="canopy-lobe lobe-1"></span>
+              <span class="canopy-lobe lobe-2"></span>
+              <span class="canopy-lobe lobe-3"></span>
+            </div>
+          </div>
+
+          <div class="tree tree-right-inner">
+            <div class="tree-trunk"></div>
+            <div class="tree-canopy">
+              <span class="canopy-lobe lobe-1"></span>
+              <span class="canopy-lobe lobe-2"></span>
+              <span class="canopy-lobe lobe-3"></span>
+            </div>
+          </div>
+
+          <div class="tree tree-right-outer">
+            <div class="tree-trunk"></div>
+            <div class="tree-canopy">
+              <span class="canopy-lobe lobe-1"></span>
+              <span class="canopy-lobe lobe-2"></span>
+              <span class="canopy-lobe lobe-3"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepping Stone Pathway Leading to the Cottage Door -->
+        <div class="pathway">
+          <div class="door-light-spill"></div>
+          <span class="stone stone-1"></span>
+          <span class="stone stone-2"></span>
+          <span class="stone stone-3"></span>
+          <span class="stone stone-4"></span>
+          <span class="stone stone-5"></span>
+          <span class="stone stone-6"></span>
+        </div>
+
+        <!-- Swaying Grass Tufts, Tiny Decorative Flowers & Fireflies (populated by JS) -->
+        <div class="meadow-details" id="meadow-details"></div>
+      </div>
+
+      <!-- Centerpiece Anime-Style Cottage -->
+      <div class="cottage-stage">
+        <div class="cottage-aura" aria-hidden="true"></div>
+
+        <div class="cottage" id="cottage">
+          <!-- Cute Chimney with Gentle Smoke -->
+          <div class="chimney" aria-hidden="true">
+            <div class="chimney-cap"></div>
+            <span class="smoke-puff smoke-1"></span>
+            <span class="smoke-puff smoke-2"></span>
+            <span class="smoke-puff smoke-3"></span>
+          </div>
+
+          <!-- Sloping Reddish-Brown Anime Cottage Roof -->
+          <div class="roof" aria-hidden="true">
+            <div class="roof-slope"></div>
+            <div class="roof-highlight"></div>
+            <div class="roof-eaves"></div>
+            <div class="roof-gable">
+              <div class="gable-window">
+                <span class="gable-cross-v"></span>
+                <span class="gable-cross-h"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cottage Walls, Glowing Windows, Flower Boxes & Interactive Front Door -->
+          <div class="cottage-body">
+            <div class="timber-beam beam-left" aria-hidden="true"></div>
+            <div class="timber-beam beam-right" aria-hidden="true"></div>
+            <div class="timber-beam beam-top" aria-hidden="true"></div>
+
+            <!-- Cozy Porch Lantern Beside Door -->
+            <div class="porch-lantern" aria-hidden="true">
+              <span class="lantern-hook"></span>
+              <span class="lantern-glow"></span>
+            </div>
+
+            <!-- Left Glowing Window with Shutters & Flower Box -->
+            <div class="window window-left" aria-hidden="true">
+              <span class="shutter shutter-l"></span>
+              <span class="shutter shutter-r"></span>
+              <div class="window-glass">
+                <span class="mullion-v"></span>
+                <span class="mullion-h"></span>
+              </div>
+              <div class="window-sill"></div>
+              <div class="window-flowers"></div>
+            </div>
+
+            <!-- Right Glowing Window with Shutters & Flower Box -->
+            <div class="window window-right" aria-hidden="true">
+              <span class="shutter shutter-l"></span>
+              <span class="shutter shutter-r"></span>
+              <div class="window-glass">
+                <span class="mullion-v"></span>
+                <span class="mullion-h"></span>
+              </div>
+              <div class="window-sill"></div>
+              <div class="window-flowers"></div>
+            </div>
+
+            <!-- Front Doorway & Clickable 3D Wooden Door -->
+            <div class="door-frame">
+              <div class="door-interior" aria-hidden="true">
+                <div class="door-interior-glow"></div>
+                <div class="door-rays"></div>
+              </div>
+
+              <button
+                type="button"
+                id="cottage-door"
+                class="door"
+                aria-label="Tap the wooden front door to open your birthday surprise"
+                aria-expanded="false"
+                aria-controls="birthday-section"
+              >
+                <span class="door-planks" aria-hidden="true"></span>
+                <span class="door-heart" aria-hidden="true"></span>
+                <span class="door-knob" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Lush Little Bushes Framing Cottage Base -->
+            <div class="cottage-bush bush-left" aria-hidden="true"></div>
+            <div class="cottage-bush bush-right" aria-hidden="true"></div>
+
+            <div class="doorstep" aria-hidden="true"></div>
+            <div class="house-ground-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Upward Floating Hearts & Stars Released When Door Opens -->
+        <div class="floating-spirits" id="floating-spirits" aria-hidden="true"></div>
+
+        <!-- Prompt at the Bottom of the House -->
+        <p class="tap-hint" id="tap-hint">Tap the door to open ✨</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BIRTHDAY MESSAGE CARD (HIDDEN UNTIL DOOR IS OPENED)
+         ========================================================= -->
+    <section
+      class="birthday-section"
+      id="birthday-section"
+      hidden
+      aria-live="polite"
+      aria-label="Birthday message for Kittsuumi"
+    >
+      <article class="birthday-card" id="birthday-card">
+        <!-- Decorative Glowing Stars & Hearts -->
+        <div class="card-decorations" aria-hidden="true">
+          <span class="deco-star deco-star-1">✦</span>
+          <span class="deco-star deco-star-2">✧</span>
+          <span class="deco-heart deco-heart-1">♥</span>
+          <span class="deco-heart deco-heart-2">♥</span>
+        </div>
+
+        <header class="card-header">
+          <h2 class="birthday-heading">Happy Birthday, Ameesha Pavani — I mean, Kittsuumi! ❤️🥳</h2>
+          <div class="card-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-icon">✦ ♥ ✦</span>
+            <span class="divider-line"></span>
+          </div>
+        </header>
+
+        <div class="birthday-message">
+          <p>
+            It's been almost seven months since our paths crossed, and I'm genuinely glad they did. From countless MLBB matches and exploring different games to silly jokes, random conversations and unexpected moments, we've collected so many memories together.
+          </p>
+          <p>
+            We might forget the matches we played, but I hope we never forget the happiness and laughter behind them.
+          </p>
+          <p>
+            May your Eudora and Odette always land those perfect ultimates, your little cat (mf) stay healthy and adorable, and your exam results turn out better than you expect. 😭❤️
+          </p>
+          <p>
+            I hope this new chapter brings you happiness, success, beautiful surprises, new stickers and everything your golden heart wishes for.
+          </p>
+          <p>
+            Thank you for becoming such a lovely part of my journey. I hope we get to create many more memories, share more laughs, exchange countless stickers and play countless games together.
+          </p>
+          <p>
+            Stay happy, stay wonderful, and never stop smiling.
+          </p>
+          <p class="closing-line">
+            Have the most beautiful birthday ever! ❤️
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
