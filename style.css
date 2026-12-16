@@ -843,6 +843,168 @@ body.curtain-active .music-toggle {
   left: 68px;
 }
 
+.cloud-7 {
+  top: 7%;
+  left: -220px;
+  width: 165px;
+  height: 38px;
+  opacity: 0.64;
+  animation: driftCloud 58s linear -18s infinite;
+}
+.cloud-7::before {
+  width: 72px;
+  height: 56px;
+  top: -25px;
+  left: 24px;
+}
+.cloud-7::after {
+  width: 56px;
+  height: 44px;
+  top: -18px;
+  right: 22px;
+}
+.cloud-7 .cloud-puff {
+  width: 62px;
+  height: 50px;
+  top: -22px;
+  left: 60px;
+}
+
+.cloud-8 {
+  top: 31%;
+  left: -250px;
+  width: 205px;
+  height: 44px;
+  opacity: 0.56;
+  animation: driftCloud 76s linear -60s infinite;
+}
+.cloud-8::before {
+  width: 86px;
+  height: 66px;
+  top: -30px;
+  left: 30px;
+}
+.cloud-8::after {
+  width: 68px;
+  height: 52px;
+  top: -20px;
+  right: 28px;
+}
+.cloud-8 .cloud-puff {
+  width: 76px;
+  height: 58px;
+  top: -26px;
+  left: 78px;
+}
+
+.cloud-9 {
+  top: 22%;
+  left: -180px;
+  width: 138px;
+  height: 34px;
+  opacity: 0.52;
+  animation: driftCloud 64s linear -8s infinite;
+}
+.cloud-9::before {
+  width: 58px;
+  height: 48px;
+  top: -21px;
+  left: 18px;
+}
+.cloud-9::after {
+  width: 48px;
+  height: 38px;
+  top: -15px;
+  right: 18px;
+}
+.cloud-9 .cloud-puff {
+  width: 54px;
+  height: 42px;
+  top: -19px;
+  left: 48px;
+}
+
+.cloud-10 {
+  top: 40%;
+  left: -240px;
+  width: 185px;
+  height: 36px;
+  opacity: 0.42;
+  animation: driftCloud 86s linear -72s infinite;
+}
+.cloud-10::before {
+  width: 78px;
+  height: 54px;
+  top: -23px;
+  left: 30px;
+}
+.cloud-10::after {
+  width: 60px;
+  height: 44px;
+  top: -16px;
+  right: 24px;
+}
+.cloud-10 .cloud-puff {
+  width: 68px;
+  height: 48px;
+  top: -20px;
+  left: 70px;
+}
+
+.cloud-11 {
+  top: 12%;
+  left: -260px;
+  width: 215px;
+  height: 46px;
+  opacity: 0.68;
+  animation: driftCloud 68s linear -32s infinite;
+}
+.cloud-11::before {
+  width: 90px;
+  height: 70px;
+  top: -32px;
+  left: 32px;
+}
+.cloud-11::after {
+  width: 72px;
+  height: 56px;
+  top: -22px;
+  right: 28px;
+}
+.cloud-11 .cloud-puff {
+  width: 80px;
+  height: 62px;
+  top: -28px;
+  left: 82px;
+}
+
+.cloud-12 {
+  top: 47%;
+  left: -200px;
+  width: 155px;
+  height: 32px;
+  opacity: 0.36;
+  animation: driftCloud 94s linear -48s infinite;
+}
+.cloud-12::before {
+  width: 66px;
+  height: 44px;
+  top: -19px;
+  left: 24px;
+}
+.cloud-12::after {
+  width: 52px;
+  height: 36px;
+  top: -13px;
+  right: 20px;
+}
+.cloud-12 .cloud-puff {
+  width: 58px;
+  height: 40px;
+  top: -16px;
+  left: 58px;
+}
+
 @keyframes driftCloud {
   0% {
     transform: translateX(0);
@@ -960,7 +1122,7 @@ body.curtain-active .music-toggle {
   z-index: 3;
 }
 
-/* Distant Pine Silhouettes on Back Hills */
+/* Distant Pine Silhouettes on Back Hills (3-Tier Layered Pines) */
 .distant-trees {
   position: absolute;
   inset: 0;
@@ -969,33 +1131,47 @@ body.curtain-active .music-toggle {
 
 .pine {
   position: absolute;
-  bottom: 195px;
+  bottom: 196px;
   width: 0;
   height: 0;
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  border-bottom: 58px solid #123e36;
-  filter: drop-shadow(0 0 6px rgba(130, 220, 175, 0.12));
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-bottom: 40px solid #16483e;
+  filter: drop-shadow(0 0 8px rgba(140, 235, 190, 0.14));
 }
 
 .pine::before {
   content: "";
   position: absolute;
-  top: 18px;
-  left: -25px;
+  top: 14px;
+  left: -22px;
   width: 0;
   height: 0;
-  border-left: 25px solid transparent;
-  border-right: 25px solid transparent;
-  border-bottom: 56px solid #103730;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 44px solid #133f36;
 }
 
-.pine-1 { left: 6%; transform: scale(0.85); }
-.pine-2 { left: 12%; bottom: 204px; transform: scale(1.05); }
-.pine-3 { left: 21%; bottom: 198px; transform: scale(0.75); }
-.pine-4 { right: 20%; bottom: 196px; transform: scale(0.8); }
-.pine-5 { right: 11%; bottom: 205px; transform: scale(1.1); }
-.pine-6 { right: 5%; bottom: 194px; transform: scale(0.88); }
+.pine::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: -27px;
+  width: 0;
+  height: 0;
+  border-left: 27px solid transparent;
+  border-right: 27px solid transparent;
+  border-bottom: 46px solid #0f352e;
+}
+
+.pine-1 { left: 4%; transform: scale(0.84); }
+.pine-2 { left: 10%; bottom: 206px; transform: scale(1.06); }
+.pine-3 { left: 17%; bottom: 200px; transform: scale(0.76); }
+.pine-4 { left: 24%; bottom: 196px; transform: scale(0.68); }
+.pine-5 { right: 23%; bottom: 195px; transform: scale(0.7); }
+.pine-6 { right: 16%; bottom: 199px; transform: scale(0.84); }
+.pine-7 { right: 9%; bottom: 206px; transform: scale(1.1); }
+.pine-8 { right: 3%; bottom: 194px; transform: scale(0.86); }
 
 /* Lush Storybook Leafy Trees Framing the Cottage */
 .trees-layer {
@@ -1011,87 +1187,178 @@ body.curtain-active .music-toggle {
   animation: treeSway 6.5s ease-in-out infinite;
 }
 
+/* Soft Ground Shadow Under Tree Root */
+.tree::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 72px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(6, 22, 16, 0.48);
+  filter: blur(3px);
+  z-index: 0;
+}
+
 .tree-trunk {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 14px;
-  height: 64px;
+  width: 24px;
+  height: 76px;
   transform: translateX(-50%);
-  border-radius: 6px 6px 3px 3px;
-  background: linear-gradient(90deg, #4b2d21 0%, #6b4231 55%, #3d2319 100%);
-  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35);
+  clip-path: polygon(30% 0%, 70% 0%, 88% 92%, 100% 100%, 0% 100%, 12% 92%);
+  background: linear-gradient(
+    90deg,
+    #40251b 0%,
+    #6e4331 38%,
+    #5b3627 68%,
+    #361e15 100%
+  );
+  z-index: 1;
+}
+
+.tree-branch {
+  position: absolute;
+  top: 14px;
+  width: 6px;
+  height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #5d3829, #3b2117);
+  transform-origin: bottom center;
+}
+
+.branch-left {
+  left: 3px;
+  transform: rotate(-36deg);
+}
+
+.branch-right {
+  right: 3px;
+  top: 18px;
+  height: 22px;
+  transform: rotate(34deg);
 }
 
 .tree-canopy {
   position: relative;
-  width: 102px;
-  height: 92px;
-  margin-bottom: 44px;
+  width: 124px;
+  height: 108px;
+  margin-bottom: 52px;
+  z-index: 2;
 }
 
 .canopy-lobe {
   position: absolute;
-  border-radius: 50%;
+  border-radius: 52% 48% 50% 50% / 54% 52% 48% 46%;
   background: radial-gradient(
-    circle at 38% 28%,
-    #4eb572 0%,
-    #2b7c4d 56%,
-    #16472d 100%
+    circle at 38% 26%,
+    #52bb76 0%,
+    #2b7f4d 54%,
+    #15462b 100%
   );
   box-shadow:
-    inset 0 4px 10px rgba(190, 255, 205, 0.22),
-    0 6px 14px rgba(5, 18, 14, 0.42);
+    inset 0 5px 12px rgba(198, 255, 212, 0.22),
+    inset 0 -8px 14px rgba(8, 32, 18, 0.35),
+    0 6px 14px rgba(5, 18, 14, 0.38);
   transition: filter 1.4s ease;
 }
 
-.lobe-1 {
-  width: 68px;
-  height: 66px;
-  top: 0;
-  left: 17px;
-  z-index: 2;
+/* Deep Back Foliage Clusters for Painterly Volume */
+.lobe-back-l,
+.lobe-back-r {
+  background: radial-gradient(
+    circle at 42% 30%,
+    #2a7347 0%,
+    #184a2f 65%,
+    #0e2f1d 100%
+  );
+  z-index: 1;
+}
+
+.lobe-back-l {
+  width: 60px;
+  height: 54px;
+  top: 22px;
+  left: 2px;
+}
+
+.lobe-back-r {
+  width: 60px;
+  height: 54px;
+  top: 20px;
+  right: 2px;
 }
 
 .lobe-2 {
-  width: 58px;
-  height: 54px;
+  width: 62px;
+  height: 56px;
   bottom: 4px;
-  left: 0;
+  left: 4px;
+  z-index: 2;
 }
 
 .lobe-3 {
-  width: 58px;
-  height: 54px;
+  width: 62px;
+  height: 56px;
   bottom: 4px;
-  right: 0;
+  right: 4px;
+  z-index: 2;
+}
+
+.lobe-1 {
+  width: 72px;
+  height: 66px;
+  top: 14px;
+  left: 26px;
+  z-index: 3;
+}
+
+/* Moonlit Crown Highlight Cluster */
+.lobe-top {
+  width: 56px;
+  height: 48px;
+  top: 0;
+  left: 34px;
+  background: radial-gradient(
+    circle at 42% 24%,
+    #77dd96 0%,
+    #3d9e62 58%,
+    #1f623c 100%
+  );
+  box-shadow:
+    inset 0 4px 10px rgba(225, 255, 232, 0.32),
+    0 4px 10px rgba(8, 28, 18, 0.3);
+  z-index: 4;
 }
 
 .tree-left-outer {
-  left: max(2%, calc(50% - 360px));
-  bottom: 120px;
-  transform: scale(0.95);
+  left: max(1.5%, calc(50% - 375px));
+  bottom: 118px;
+  transform: scale(0.98);
   animation-delay: -1.2s;
 }
 
 .tree-left-inner {
-  left: max(8%, calc(50% - 235px));
+  left: max(8%, calc(50% - 245px));
   bottom: 136px;
   transform: scale(0.76);
   animation-delay: -3.1s;
 }
 
 .tree-right-inner {
-  right: max(8%, calc(50% - 235px));
+  right: max(8%, calc(50% - 245px));
   bottom: 134px;
   transform: scale(0.78);
   animation-delay: -0.6s;
 }
 
 .tree-right-outer {
-  right: max(2%, calc(50% - 365px));
-  bottom: 118px;
-  transform: scale(1);
+  right: max(1.5%, calc(50% - 380px));
+  bottom: 116px;
+  transform: scale(1.02);
   animation-delay: -2.4s;
 }
 
@@ -1217,47 +1484,39 @@ body.curtain-active .music-toggle {
   z-index: 5;
 }
 
+/* Tapered Multi-Blade Meadow Grass, Tiny Flowers & Fireflies */
+.meadow-details {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
 .grass-tuft {
   position: absolute;
   bottom: var(--y, 20px);
   left: var(--x, 50%);
-  width: 16px;
-  height: 20px;
+  width: 24px;
+  height: 28px;
   transform-origin: bottom center;
   animation: swayGentle var(--sway-dur, 4.2s) ease-in-out var(--sway-delay, 0s) infinite;
 }
 
-.grass-tuft::before,
-.grass-tuft::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 3px;
-  height: var(--blade-h, 16px);
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, #63cb87 0%, #1f6440 100%);
-}
-
-.grass-tuft::before {
-  left: 3px;
-  transform: rotate(-16deg);
-}
-
-.grass-tuft::after {
-  right: 3px;
-  height: calc(var(--blade-h, 16px) * 0.88);
-  transform: rotate(17deg);
-}
-
-.grass-center-blade {
+.grass-blade {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 3px;
-  height: calc(var(--blade-h, 16px) * 1.12);
-  transform: translateX(-50%);
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, #74dc96 0%, #247148 100%);
+  width: var(--w, 4px);
+  height: var(--h, 18px);
+  transform-origin: bottom center;
+  transform: translateX(var(--tx, 0px)) rotate(var(--rot, 0deg));
+  clip-path: polygon(48% 0%, 62% 28%, 100% 100%, 0% 100%, 26% 36%);
+  background: linear-gradient(
+    180deg,
+    var(--tip, #7be69b) 0%,
+    var(--mid, #3ca366) 52%,
+    #15492e 100%
+  );
+  filter: drop-shadow(0 1px 2px rgba(6, 22, 14, 0.35));
 }
 
 .firefly {

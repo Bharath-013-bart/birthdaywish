@@ -89,26 +89,51 @@
     if (!meadowDetails) return;
 
     const fragment = document.createDocumentFragment();
+    const bladePalettes = [
+      { tip: "#82ec9f", mid: "#3fa768" },
+      { tip: "#6bd88d", mid: "#2f8d54" },
+      { tip: "#96f2aa", mid: "#4cb573" },
+    ];
 
-    // Place lush 3-blade grass tufts across the green hills (avoiding stone path center)
-    const grassCount = 46;
+    // Place dense 5-blade tapered grass tufts across the green hills (avoiding stone path center)
+    const grassCount = 92;
     for (let i = 0; i < grassCount; i++) {
       const tuft = document.createElement("span");
       tuft.className = "grass-tuft";
 
-      const centerBlade = document.createElement("span");
-      centerBlade.className = "grass-center-blade";
-      tuft.appendChild(centerBlade);
-
       const onLeft = i % 2 === 0;
-      const x = onLeft ? randomBetween(2, 42) : randomBetween(58, 97);
-      const y = randomBetween(6, 150);
+      const x = onLeft ? randomBetween(1, 43) : randomBetween(57, 98);
+      const y = randomBetween(2, 165);
+
+      // Perspective scaling: taller blades near foreground, finer blades higher up the hill
+      const depthScale = 1.15 - (y / 170) * 0.48;
+      const bladeSpecs = [
+        { tx: -7, rot: -26, hMult: 0.78 },
+        { tx: -3, rot: -12, hMult: 0.96 },
+        { tx: 0, rot: 2, hMult: 1.1 },
+        { tx: 4, rot: 14, hMult: 0.92 },
+        { tx: 8, rot: 27, hMult: 0.74 },
+      ];
+
+      bladeSpecs.forEach((spec) => {
+        const blade = document.createElement("span");
+        blade.className = "grass-blade";
+        const palette = pickRandom(bladePalettes);
+        const h = randomBetween(14, 23) * depthScale * spec.hMult;
+
+        blade.style.setProperty("--w", `${(randomBetween(3.2, 4.6) * depthScale).toFixed(1)}px`);
+        blade.style.setProperty("--h", `${h.toFixed(1)}px`);
+        blade.style.setProperty("--tx", `${spec.tx}px`);
+        blade.style.setProperty("--rot", `${(spec.rot + randomBetween(-4, 4)).toFixed(1)}deg`);
+        blade.style.setProperty("--tip", palette.tip);
+        blade.style.setProperty("--mid", palette.mid);
+        tuft.appendChild(blade);
+      });
 
       tuft.style.setProperty("--x", `${x.toFixed(1)}%`);
       tuft.style.setProperty("--y", `${y.toFixed(0)}px`);
-      tuft.style.setProperty("--blade-h", `${randomBetween(12, 20).toFixed(1)}px`);
-      tuft.style.setProperty("--sway-dur", `${randomBetween(3.4, 5.2).toFixed(2)}s`);
-      tuft.style.setProperty("--sway-delay", `${randomBetween(0, 3).toFixed(2)}s`);
+      tuft.style.setProperty("--sway-dur", `${randomBetween(3.2, 5.2).toFixed(2)}s`);
+      tuft.style.setProperty("--sway-delay", `${randomBetween(0, 3.2).toFixed(2)}s`);
 
       fragment.appendChild(tuft);
     }
@@ -121,14 +146,14 @@
       { petal: "#bae0ff", glow: "rgba(186, 224, 255, 0.75)" },
     ];
 
-    const flowerCount = 24;
+    const flowerCount = 28;
     for (let i = 0; i < flowerCount; i++) {
       const flower = document.createElement("span");
       flower.className = "flower";
 
       const onLeft = i % 2 === 0;
-      const x = onLeft ? randomBetween(4, 41) : randomBetween(59, 95);
-      const y = randomBetween(10, 140);
+      const x = onLeft ? randomBetween(3, 42) : randomBetween(58, 96);
+      const y = randomBetween(8, 150);
       const palette = pickRandom(flowerPalettes);
 
       flower.style.setProperty("--x", `${x.toFixed(1)}%`);
@@ -142,13 +167,13 @@
     }
 
     // Add gentle glowing fireflies drifting above the meadow
-    const fireflyCount = 14;
+    const fireflyCount = 18;
     for (let i = 0; i < fireflyCount; i++) {
       const firefly = document.createElement("span");
       firefly.className = "firefly";
 
-      const x = randomBetween(6, 94);
-      const y = randomBetween(30, 190);
+      const x = randomBetween(5, 95);
+      const y = randomBetween(28, 200);
 
       firefly.style.setProperty("--x", `${x.toFixed(1)}%`);
       firefly.style.setProperty("--y", `${y.toFixed(0)}px`);
